@@ -1,0 +1,38 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*credentials*.json
+*service-account*.json
+*sa-key*.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+*.log
+
+# Frontend & Firebase
+frontend/node_modules/
+node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+.firebase/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Keep ML artifacts & datasets required by Dockerfile build trackable:
+!models/hgb_fit_model.joblib
+!models/model_metrics.json
+!models/rag_embeddings_cache.json
+!data/vw_dataset_ml.csv
+!data/ml_qualificacao_scored.csv
+
