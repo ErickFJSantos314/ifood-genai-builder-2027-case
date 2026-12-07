@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --ifood-red: #EA1D2C;
+  --ifood-hover: #D01523;
+  --ifood-soft: #FEF2F2;
+  --ifood-ink: #1A1A1A;
+  --ifood-text: #3E3E3E;
+  --ifood-muted: #717171;
+  --ifood-canvas: #F7F7F7;
+  --ifood-surface: #FFFFFF;
+  --ifood-border: #EBEBEB;
+}
+
+@layer base {
+  body {
+    font-family: "Nunito Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--ifood-canvas);
+    color: var(--ifood-ink);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", "Nunito Sans", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .ifood-card {
+    background-color: var(--ifood-surface);
+    border: 1px solid var(--ifood-border);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(26, 26, 26, 0.03);
+  }
+
+  .ifood-input {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid #DCDCDC;
+    background-color: #FFFFFF;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: var(--ifood-ink);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .ifood-input:focus {
+    outline: none;
+    border-color: var(--ifood-ink);
+    box-shadow: 0 0 0 3px rgba(234, 29, 44, 0.1);
+  }
+
+  .ifood-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    border-radius: 12px;
+    background-color: var(--ifood-red);
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 120ms ease;
+  }
+
+  .ifood-btn-primary:hover:not(:disabled) {
+    background-color: var(--ifood-hover);
+  }
+
+  .ifood-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
