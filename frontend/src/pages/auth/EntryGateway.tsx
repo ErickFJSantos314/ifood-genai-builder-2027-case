@@ -9,6 +9,7 @@ import {
   FileText,
   Presentation,
   Store,
+  TrendingUp,
   X,
 } from "lucide-react";
 import { IfoodLogo } from "../../components/IfoodLogo";
@@ -45,6 +46,14 @@ const DOCUMENTATION_LINKS: DocLinkItem[] = [
     badge: "PDF",
     href: "/docs/APRESENTACAO_CASE_IFOOD_GENAI_2027.pdf",
     icon: Presentation,
+  },
+  {
+    title: "Precificação, FinOps & Escala 2028 (PDF)",
+    description:
+      "Análise de custos unitários, governança FinOps no GCP e projeções de escala até 2028.",
+    badge: "PDF",
+    href: "/docs/FINOPS_PRECIFICACAO_ESCALA_IFOOD_COMER_FORA.pdf",
+    icon: TrendingUp,
   },
 ];
 
