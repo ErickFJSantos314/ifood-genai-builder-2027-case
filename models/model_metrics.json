@@ -1,0 +1,141 @@
+{
+  "trained_at_utc": "2026-12-05T21:27:52.951479+00:00",
+  "config": {
+    "model_version": "hgb_v1_colab",
+    "random_state": 2027,
+    "threshold_1a_leva": 70.0,
+    "threshold_levas_seguintes": 45.0,
+    "pico_alto_sobrecarga": 82.0,
+    "pico_alto_cancelamento": 5.5,
+    "pico_moderado_sobrecarga": 70.0,
+    "pico_moderado_cancelamento": 3.5,
+    "incluir_expansao_na_1a_leva": false
+  },
+  "train_rows": 2125,
+  "train_positives": 553,
+  "total_scored_rows": 2500,
+  "features_used": [
+    "ticket_medio_delivery",
+    "pedidos_delivery_mes",
+    "nota_media_ifood",
+    "taxa_recorrencia_clientes",
+    "tempo_preparo_medio_min",
+    "taxa_cancelamento_pico",
+    "ociosidade_janela_vales_pct",
+    "sobrecarga_pico_pct",
+    "is_dark_kitchen",
+    "possui_espaco_fisico",
+    "capacidade_lugares",
+    "tem_area_espera",
+    "maps_nota",
+    "maps_total_avaliacoes",
+    "maps_fotos_salao_detectadas",
+    "cnpj_sede_bate_endereco",
+    "categoria_culinaria",
+    "tipo_ponto_comercial",
+    "sinais_maps_status"
+  ],
+  "excluded_leakage_features": [
+    "status_adesao",
+    "target_adepto",
+    "divulga_no_salao",
+    "usa_reserva_fila",
+    "usa_giftback_crm",
+    "tipo_operacao"
+  ],
+  "excluded_geo_features": [
+    "praca_codigo",
+    "cidade",
+    "uf",
+    "regiao",
+    "status_rollout",
+    "densidade_usuarios_comer_fora"
+  ],
+  "cv_5fold": {
+    "HistGradientBoostingClassifier": {
+      "roc_auc": 0.9138,
+      "average_precision": 0.7273,
+      "f1_at_0_5": 0.7358,
+      "brier_score": 0.1175
+    },
+    "RandomForestClassifier": {
+      "roc_auc": 0.9326,
+      "average_precision": 0.7839,
+      "f1_at_0_5": 0.7407,
+      "brier_score": 0.1085
+    }
+  },
+  "top_permutation_importances": [
+    {
+      "feature": "maps_fotos_salao_detectadas",
+      "label": "Fotos de salão no Maps",
+      "importance_mean": 0.09656,
+      "importance_std": 0.00653
+    },
+    {
+      "feature": "taxa_cancelamento_pico",
+      "label": "Cancelamento no pico (%)",
+      "importance_mean": 0.05218,
+      "importance_std": 0.00516
+    },
+    {
+      "feature": "capacidade_lugares",
+      "label": "Capacidade de lugares",
+      "importance_mean": 0.03999,
+      "importance_std": 0.00436
+    },
+    {
+      "feature": "maps_total_avaliacoes",
+      "label": "Avaliações no Google Maps",
+      "importance_mean": 0.01113,
+      "importance_std": 0.00187
+    },
+    {
+      "feature": "sobrecarga_pico_pct",
+      "label": "Sobrecarga em horário de pico (%)",
+      "importance_mean": 0.01051,
+      "importance_std": 0.00194
+    },
+    {
+      "feature": "nota_media_ifood",
+      "label": "Nota média no iFood",
+      "importance_mean": 0.00667,
+      "importance_std": 0.00093
+    },
+    {
+      "feature": "pedidos_delivery_mes",
+      "label": "Pedidos/mês no delivery",
+      "importance_mean": 0.00426,
+      "importance_std": 0.00054
+    },
+    {
+      "feature": "tipo_ponto_comercial",
+      "label": "Tipo de ponto comercial",
+      "importance_mean": 0.00291,
+      "importance_std": 0.00078
+    },
+    {
+      "feature": "categoria_culinaria",
+      "label": "Categoria culinária",
+      "importance_mean": 0.00286,
+      "importance_std": 0.0004
+    },
+    {
+      "feature": "sinais_maps_status",
+      "label": "Validação de salão no Maps",
+      "importance_mean": 0.00109,
+      "importance_std": 0.00111
+    }
+  ],
+  "faixa_prioridade_counts": {
+    "nao_priorizar_agora": 1574,
+    "ja_adepto": 553,
+    "levas_seguintes": 231,
+    "1a_leva": 142
+  },
+  "risco_canibalizacao_counts": {
+    "baixo": 1253,
+    "moderado": 689,
+    "alto": 558
+  }
+}

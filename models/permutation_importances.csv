@@ -1,0 +1,20 @@
+feature,label,importance_mean,importance_std
+maps_fotos_salao_detectadas,Fotos de salão no Maps,0.09656,0.00653
+taxa_cancelamento_pico,Cancelamento no pico (%),0.05218,0.00516
+capacidade_lugares,Capacidade de lugares,0.03999,0.00436
+maps_total_avaliacoes,Avaliações no Google Maps,0.01113,0.00187
+sobrecarga_pico_pct,Sobrecarga em horário de pico (%),0.01051,0.00194
+nota_media_ifood,Nota média no iFood,0.00667,0.00093
+pedidos_delivery_mes,Pedidos/mês no delivery,0.00426,0.00054
+tipo_ponto_comercial,Tipo de ponto comercial,0.00291,0.00078
+categoria_culinaria,Categoria culinária,0.00286,0.0004
+sinais_maps_status,Validação de salão no Maps,0.00109,0.00111
+ticket_medio_delivery,Ticket médio delivery (R$),0.0007,0.00022
+possui_espaco_fisico,Possui espaço físico / salão,0.0,0.0
+is_dark_kitchen,Operação dark kitchen,0.0,0.0
+tempo_preparo_medio_min,Tempo médio de preparo (min),0.0,0.0
+ociosidade_janela_vales_pct,Ociosidade em janelas de vale (%),0.0,0.0
+taxa_recorrencia_clientes,Recorrência de clientes (%),0.0,0.0
+maps_nota,Nota no Google Maps,0.0,0.0
+tem_area_espera,Área de espera,0.0,0.0
+cnpj_sede_bate_endereco,Endereço bate com sede CNPJ,0.0,0.0
