@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Arquitetura em Nuvem — Ponte Delivery → Salão (iFood Comer Fora)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+@page {
+  size: 20in 11.25in;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+html, body {
+  width: 1920px;
+  background: #030001;
+  color: #FFFFFF;
+  font-family: 'Nunito Sans', 'Segoe UI', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+.slide-page {
+  position: relative;
+  width: 1920px;
+  height: 1079px;
+  overflow: hidden;
+  padding: 90px 128px 108px 128px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: radial-gradient(ellipse 95% 58% at 50% -6%, #590617 0%, #2C030B 38%, #0E0104 68%, #030001 100%);
+  page-break-after: always;
+  break-after: page;
+}
+.slide-page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+.red-banner {
+  display: inline-block;
+  align-self: flex-start;
+  background: #FF0938;
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.12;
+  padding: 12px 28px 14px 28px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+.lead-copy {
+  font-size: 25px;
+  line-height: 1.35;
+  color: #EBE5E7;
+  margin-bottom: 32px;
+  max-width: 1560px;
+}
+.wine-card {
+  background: linear-gradient(180deg, rgba(38, 6, 13, 0.78) 0%, rgba(12, 2, 4, 0.94) 100%);
+  border: 1.5px solid rgba(195, 24, 54, 0.58);
+  border-radius: 18px;
+  box-shadow: 0 0 34px rgba(255, 9, 56, 0.11);
+  padding: 28px 30px;
+}
+.wine-strip {
+  background: linear-gradient(90deg, rgba(66, 7, 19, 0.78) 0%, rgba(34, 4, 10, 0.88) 55%, rgba(66, 7, 19, 0.78) 100%);
+  border: 1.5px solid rgba(195, 24, 54, 0.52);
+  border-radius: 18px;
+  padding: 24px 36px;
+}
+.icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  background: rgba(145, 12, 36, 0.42);
+  border: 1px solid rgba(255, 30, 72, 0.40);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.big-red {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+  font-size: 68px;
+  font-weight: 800;
+  color: #FF0938;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.card-h3 {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+.card-p {
+  font-size: 21px;
+  line-height: 1.4;
+  color: #D9D0D3;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.browser-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(210, 32, 65, 0.65);
+  background: #140307;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+}
+.browser-top {
+  height: 34px;
+  background: #23060D;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+}
+.dots { display: flex; gap: 6px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); }
+.dot.r { background: #FF0938; }
+.slide-footer {
+  position: absolute;
+  left: 128px;
+  right: 128px;
+  bottom: 42px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.page-num {
+  font-size: 20px;
+  color: #9E9095;
+  font-weight: 600;
+}
+.synth-badge {
+  border: 1.5px solid #C81E3E;
+  color: #FF2A52;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  padding: 6px 24px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.footer-brand { justify-self: end; }
+.brand-lockup { display: inline-flex; align-items: center; }
+.genai-word {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+  line-height: 1;
+}
+.genai-gen { font-weight: 800; color: #FFFFFF; letter-spacing: -0.03em; }
+</style>
+</head>
+<body>
+
+<section class="slide-page" style="padding-top:78px;padding-bottom:96px;">
+  <div class="red-banner" style="margin-bottom:16px;">Arquitetura em nuvem · Ponte Delivery → Salão</div>
+  <p class="lead-copy" style="margin-bottom:20px;font-size:23px;">
+    Firebase Hosting na borda conectado ao Cloud Run em São Paulo, Cloud SQL PostgreSQL 16 via socket privado e Vertex AI.
+  </p>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+    
+<svg viewBox="0 0 1664 670" width="1664" height="670" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+  <defs>
+    <!-- Marker único apontando para direita: orient="auto" alinha em qualquer direção -->
+    <marker id="arrRed" markerWidth="11" markerHeight="11" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#FF0938"/>
+    </marker>
+    <marker id="arrSoft" markerWidth="11" markerHeight="11" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#E6C9CF"/>
+    </marker>
+    <linearGradient id="gCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#28060E" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#0D0205" stop-opacity="0.98"/>
+    </linearGradient>
+  </defs>
+
+  <!-- COLUNA 1: CANAIS & USUÁRIOS -->
+  <rect x="0" y="18" width="320" height="624" rx="18" fill="url(#gCard)" stroke="#8F162D" stroke-width="1.6"/>
+  <rect x="24" y="42" width="272" height="40" rx="6" fill="#FF0938"/>
+  <text x="160" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">1. CANAIS</text>
+
+  <g transform="translate(24,106)">
+    <rect width="272" height="148" rx="14" fill="#140307" stroke="#6E1224" stroke-width="1.3"/>
+    <g transform="translate(18,22)"><svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="13" width="3.5" height="7" rx="1" fill="#FFFFFF" fill-opacity="0.75"/><rect x="10.2" y="9" width="3.5" height="11" rx="1" fill="#FF1E48"/><rect x="16.5" y="4" width="3.5" height="16" rx="1" fill="#FFFFFF"/></svg></g>
+    <text x="68" y="46" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Time iFood</text>
+    <text x="18" y="88" font-family="Nunito Sans, sans-serif" font-size="17" fill="#D9D0D3">Carteira ML, Funil &amp; Levas</text>
+    <text x="18" y="122" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" fill="#FF4D6D">/interno</text>
+  </g>
+
+  <g transform="translate(24,274)">
+    <rect width="272" height="156" rx="14" fill="#140307" stroke="#6E1224" stroke-width="1.3"/>
+    <g transform="translate(18,22)"><svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-4.2A8.5 8.5 0 1 1 20 11.5z" fill="none" stroke="#FF1E48" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 9.2c.3 1.8 2.2 3.7 4 4l1.1-.9 1.6.9-.6 1.5c-1.8.4-4.9-1.4-6.3-3.5-.6-.9-.9-1.9-.7-2.7l1.5-.6.9 1.6-.5-.3z" fill="#FFFFFF"/></svg></g>
+    <text x="68" y="46" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">WhatsApp Convite</text>
+    <text x="18" y="88" font-family="Nunito Sans, sans-serif" font-size="17" fill="#D9D0D3">Bagzinho: voz, foto e texto</text>
+    <text x="18" y="126" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" fill="#FF4D6D">/diagnostico (Pré-conta)</text>
+  </g>
+
+  <g transform="translate(24,450)">
+    <rect width="272" height="162" rx="14" fill="#140307" stroke="#6E1224" stroke-width="1.3"/>
+    <g transform="translate(18,22)"><svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.5 9L5 4.5h14L20.5 9v1.8a2.7 2.7 0 0 1-5.4 0 2.7 2.7 0 0 1-5.4 0 2.7 2.7 0 0 1-5.4 0V9z" fill="none" stroke="#FF1E48" stroke-width="2" stroke-linejoin="round"/><path d="M5.5 13.5V20h13v-6.5" fill="none" stroke="#FFFFFF" stroke-width="2"/></svg></g>
+    <text x="68" y="46" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Portal Parceiro</text>
+    <text x="18" y="88" font-family="Nunito Sans, sans-serif" font-size="17" fill="#D9D0D3">Playbook, QR e Giftback</text>
+    <text x="18" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" fill="#FF4D6D">/parceiro + Consultor IA</text>
+  </g>
+
+  <!-- SETA 1 -> 2 -->
+  <line x1="322" y1="330" x2="380" y2="330" stroke="#FF0938" stroke-width="3.2" marker-end="url(#arrRed)"/>
+  <text x="351" y="315" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#FFB3C1">HTTPS</text>
+
+  <!-- COLUNA 2: FIREBASE HOSTING -->
+  <rect x="386" y="140" width="292" height="380" rx="18" fill="url(#gCard)" stroke="#C31836" stroke-width="1.8"/>
+  <rect x="410" y="166" width="244" height="40" rx="6" fill="#FF0938"/>
+  <text x="532" y="192" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">2. FIREBASE HOSTING</text>
+  <g transform="translate(504,226)"><svg width="56" height="56" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5.5 17.5L8.2 4.6c.2-.8 1.3-.9 1.7-.2l2.3 4.3 2.5-2.6c.6-.6 1.6-.3 1.8.5l2 10.9L12 21l-6.5-3.5z" fill="none" stroke="#FF1E48" stroke-width="2" stroke-linejoin="round"/><path d="M6 17l6-5.5L18 17" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/></svg></g>
+  <text x="532" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">CDN Global + SPA</text>
+  <text x="532" y="352" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="18" fill="#D9D0D3">React · TypeScript</text>
+  <text x="532" y="382" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="18" fill="#D9D0D3">Voz e Foto no Browser</text>
+  <rect x="410" y="430" width="244" height="48" rx="10" fill="#140307" stroke="#FF0938" stroke-width="1.3"/>
+  <text x="532" y="460" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">ifood-comer-fora-2027.web.app</text>
+
+  <!-- SETA 2 -> 3 -->
+  <line x1="680" y1="330" x2="738" y2="330" stroke="#FF0938" stroke-width="3.2" marker-end="url(#arrRed)"/>
+  <text x="709" y="315" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#FFB3C1">REST</text>
+
+  <!-- COLUNA 3: CLOUD RUN -->
+  <rect x="744" y="18" width="444" height="624" rx="18" fill="url(#gCard)" stroke="#FF0938" stroke-width="2"/>
+  <g transform="translate(768,40)">
+    <rect width="396" height="44" rx="6" fill="#FF0938"/>
+    <g transform="translate(14,7)"><svg width="30" height="30" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="4 6 11 12 4 18 7 18 14 12 7 6 4 6" fill="#FF1E48"/><polygon points="12 6 19 12 12 18 15 18 22 12 15 6 12 6" fill="#FFFFFF" fill-opacity="0.9"/></svg></g>
+    <text x="214" y="29" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">3. CLOUD RUN · SÃO PAULO</text>
+  </g>
+
+  <g transform="translate(768,108)">
+    <rect width="396" height="114" rx="14" fill="#140307" stroke="#8F162D" stroke-width="1.3"/>
+    <g transform="translate(18,22)"><svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l7.5 3v6c0 4.8-3.2 8.2-7.5 9.5C7.7 20.2 4.5 16.8 4.5 12V6L12 3z" fill="none" stroke="#FF1E48" stroke-width="2" stroke-linejoin="round"/><polyline points="9 12 11.2 14.2 15.5 9.8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg></g>
+    <text x="68" y="46" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Motor Determinístico</text>
+    <text x="68" y="78" font-family="Nunito Sans, sans-serif" font-size="17" fill="#D9D0D3">Trava 19h–21h30, cota e projeção</text>
+  </g>
+
+  <g transform="translate(768,238)">
+    <rect width="396" height="114" rx="14" fill="#140307" stroke="#8F162D" stroke-width="1.3"/>
+    <g transform="translate(18,22)"><svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="5" cy="7" r="2" fill="#FFFFFF"/><circle cx="5" cy="17" r="2" fill="#FFFFFF"/><circle cx="12" cy="5" r="2" fill="#FF1E48"/><circle cx="12" cy="12" r="2.2" fill="#FF1E48"/><circle cx="12" cy="19" r="2" fill="#FF1E48"/><circle cx="19" cy="12" r="2.4" fill="#FFFFFF"/><path d="M7 7l3-1.5M7 7l3 4M7 17l3-4M7 17l3 1.5M14 5l3 5.5M14 12h3M14 19l3-5.5" stroke="#FF1E48" stroke-width="1.6"/></svg></g>
+    <text x="68" y="46" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Inferência ML (0.91)</text>
+    <text x="68" y="78" font-family="Nunito Sans, sans-serif" font-size="17" fill="#D9D0D3">Re-score em tempo real &amp; Levas</text>
+  </g>
+
+  <g transform="translate(768,368)">
+    <rect width="396" height="114" rx="14" fill="#140307" stroke="#8F162D" stroke-width="1.3"/>
+    <g transform="translate(18,22)"><svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z" fill="#FF1E48" fill-opacity="0.22" stroke="#FF1E48" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.2" fill="#FFFFFF"/></svg></g>
+    <text x="68" y="46" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Orquestrador Bagzinho</text>
+    <text x="68" y="78" font-family="Nunito Sans, sans-serif" font-size="17" fill="#D9D0D3">RAG 70/30, blindagem e fallback</text>
+  </g>
+
+  <g transform="translate(768,498)">
+    <rect width="396" height="118" rx="14" fill="#140307" stroke="#8F162D" stroke-width="1.3"/>
+    <g transform="translate(18,24)"><svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-4.2A8.5 8.5 0 1 1 20 11.5z" fill="none" stroke="#FF1E48" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 9.2c.3 1.8 2.2 3.7 4 4l1.1-.9 1.6.9-.6 1.5c-1.8.4-4.9-1.4-6.3-3.5-.6-.9-.9-1.9-.7-2.7l1.5-.6.9 1.6-.5-.3z" fill="#FFFFFF"/></svg></g>
+    <text x="68" y="48" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">CRM Inbox &amp; Exportação</text>
+    <text x="68" y="80" font-family="Nunito Sans, sans-serif" font-size="17" fill="#D9D0D3">Regra 24h, Kanban e PDF / CSV</text>
+  </g>
+
+  <!-- SETAS 3 -> 4 (ADC, Socket, Colab) -->
+  <line x1="1190" y1="130" x2="1262" y2="130" stroke="#FF0938" stroke-width="3.2" marker-end="url(#arrRed)"/>
+  <text x="1226" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700" fill="#FFB3C1">IAM</text>
+
+  <line x1="1190" y1="368" x2="1262" y2="368" stroke="#FF0938" stroke-width="3.2" marker-end="url(#arrRed)"/>
+  <text x="1226" y="354" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700" fill="#FFB3C1">Socket</text>
+
+  <line x1="1262" y1="566" x2="1196" y2="566" stroke="#E6C9CF" stroke-width="2.6" stroke-dasharray="6 5" marker-end="url(#arrSoft)"/>
+  <text x="1229" y="551" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700" fill="#D9D0D3">Treino</text>
+
+  <!-- COLUNA 4: SERVIÇOS GERENCIADOS GCP -->
+  <rect x="1270" y="18" width="394" height="224" rx="18" fill="url(#gCard)" stroke="#C31836" stroke-width="1.6"/>
+  <rect x="1294" y="42" width="346" height="40" rx="6" fill="#FF0938"/>
+  <text x="1467" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">4. VERTEX AI (GCP)</text>
+  <g transform="translate(1300,114)"><svg width="44" height="44" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z" fill="#FF1E48" fill-opacity="0.22" stroke="#FF1E48" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.2" fill="#FFFFFF"/></svg></g>
+  <text x="1360" y="132" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Gemini Flash Multimodal</text>
+  <text x="1360" y="160" font-family="Nunito Sans, sans-serif" font-size="17" fill="#D9D0D3">Texto, voz e foto estruturados</text>
+  <text x="1300" y="206" font-family="Plus Jakarta Sans, sans-serif" font-size="18.5" font-weight="700" fill="#FF4D6D">+ Embeddings 768d (RAG Híbrido)</text>
+
+  <rect x="1270" y="262" width="394" height="216" rx="18" fill="url(#gCard)" stroke="#C31836" stroke-width="1.6"/>
+  <rect x="1294" y="286" width="346" height="40" rx="6" fill="#FF0938"/>
+  <text x="1467" y="312" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">5. CLOUD SQL POSTGRES 16</text>
+  <g transform="translate(1300,356)"><svg width="44" height="44" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="#FF1E48" stroke-width="2"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6" fill="none" stroke="#FF1E48" stroke-width="2"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2"/></svg></g>
+  <text x="1360" y="374" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Persistência ACID</text>
+  <text x="1360" y="402" font-family="Nunito Sans, sans-serif" font-size="17" fill="#D9D0D3">2.500 lojas, scores, funil e planos</text>
+  <text x="1300" y="446" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" fill="#FF4D6D">Unix Socket Privado · São Paulo</text>
+
+  <rect x="1270" y="498" width="394" height="144" rx="18" fill="url(#gCard)" stroke="#8F162D" stroke-width="1.4"/>
+  <g transform="translate(1300,536)"><svg width="44" height="44" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8.5 8.5a4.5 4.5 0 1 0 0 7l7-7a4.5 4.5 0 1 1 0 7l-7-7z" fill="none" stroke="#FF1E48" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></g>
+  <text x="1360" y="556" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Google Colab + B2B</text>
+  <text x="1360" y="586" font-family="Nunito Sans, sans-serif" font-size="17" fill="#D9D0D3">Treino scikit-learn · Places &amp; CNPJ</text>
+</svg>
+
+  </div>
+  <div class="slide-footer"><div class="page-num">1</div><div></div><div class="footer-brand"><div class="brand-lockup" style="gap:9px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1004 530.58" style="height:24px;width:auto;display:block;" role="img" aria-label="iFood"><path d="M-4,529.31H72.41l42.46-211.2H38.45ZM42.66,292.92h76.73L132,229.73H55.3Zm59.47,295.82h76.42l46.69-228.18h57.31L291,318.11H234.79l2.13-9.55c3.18-18,9.55-38.21,38.2-38.21,17,0,32.91,1.06,48.82,8.49l8.5-44.57a167.8,167.8,0,0,0-55.19-9.56c-61.56,0-104,36.09-119.93,93.4H130.79l-8.49,42.45h26.53Z" transform="translate(4 -224.71)" fill="#FFFFFF"/><path d="M344.11,533.56c90.21,0,152.83-81.73,152.83-148.59,0-49.88-45.64-71.11-90.21-71.11C308,313.86,253.9,402,253.9,462.45c0,49.88,46.7,71.11,90.21,71.11m242,0c90.21,0,152.83-81.73,152.83-148.59,0-49.88-46.7-71.11-91.28-71.11-98.7,0-152.82,88.09-152.82,148.59,0,49.88,47.76,71.11,91.27,71.11m277-4.25h75.35L1000,229H923.59l-18.05,89.15-31.84-3.18c-74.29,0-142.21,95.51-142.21,163.44,0,27.59,18,55.19,48.82,55.19,43.51,0,74.29-21.23,87-42.46h4.24ZM627.48,687.45a295,295,0,0,1-212.26,66.86c-100.83-6.37-173-83.85-185.73-165.57h4.24c23.35,51,79.6,98.71,148.59,106.13,70,8.49,153.89-23.34,199.52-66.86L530.9,588.74H684.79l-34,163.45-22.29-63.68Z" transform="translate(4 -224.71)" fill="#FFFFFF"/></svg><div class="genai-word" style="font-size:29px;"><span class="genai-gen">gen</span><svg width="43" height="33" viewBox="0 0 60 42" style="overflow:visible;display:inline-block;vertical-align:-4px;"><defs><filter id="aiGlow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#FF0938" flood-opacity="0.65"/></filter></defs><text x="2" y="34" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="37" font-weight="800" font-style="italic" fill="none" stroke="#C6B5BC" stroke-width="1.5" filter="url(#aiGlow)">AI</text></svg></div></div></div></div>
+</section>
+
+</body>
+</html>
