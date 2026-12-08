@@ -1,18 +1,21 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
+  ArrowLeft,
   ArrowRight,
   CalendarClock,
   Camera,
   CheckCircle2,
   Circle,
   KeyRound,
+  ListChecks,
   Loader2,
   Mic,
   Search,
   ShieldAlert,
   Sparkles,
   Store,
+  X,
 } from "lucide-react";
 import { api, BagzinhoChatResponse, OnboardingResult } from "../../api";
 import { BagzinhoAvatar } from "../../components/BagzinhoAvatar";
@@ -37,6 +40,7 @@ export const BagzinhoDiagnosticPage: React.FC = () => {
 
   const [chatProgress, setChatProgress] = useState<BagzinhoChatResponse | null>(null);
   const [diagnosisResult, setDiagnosisResult] = useState<OnboardingResult | null>(null);
+  const [mobilePanelOpen, setMobilePanelOpen] = useState(false);
 
   // Ativação de conta após concluir o diagnóstico
   const [accountEmail, setAccountEmail] = useState("");
@@ -162,6 +166,8 @@ export const BagzinhoDiagnosticPage: React.FC = () => {
     },
   ];
 
+  const completedCount = checklistStatus.filter((c) => c.done).length;
+
   const elegKey =
     diagnosisResult?.eligibility?.status_elegibilidade || "pronto_salao_completo";
   const elegMeta = ElegibilidadeLabel[elegKey] || {
@@ -172,35 +178,35 @@ export const BagzinhoDiagnosticPage: React.FC = () => {
   const isDarkKitchenBlocked = elegKey === "nao_elegivel_dark_kitchen";
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[#F7F7F7]">
+    <div className="flex h-[100dvh] flex-col overflow-hidden bg-[#F7F7F7]">
       {/* Header Standalone Pré-Conta */}
-      <header className="relative flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#EBEBEB] bg-white px-5 py-3.5 lg:px-8">
-        <div className="flex items-center gap-3">
-          <Link to="/" className="inline-flex items-center gap-2.5">
-            <IfoodLogo variant="red" className="h-7 w-auto" />
+      <header className="relative flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#EBEBEB] bg-white px-4 py-2.5 lg:px-8 lg:py-3.5">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <Link to="/" className="inline-flex items-center gap-2">
+            <IfoodLogo variant="red" className="h-6 w-auto sm:h-7" />
           </Link>
           <span className="h-5 w-px bg-[#EBEBEB]" aria-hidden="true" />
           <div>
-            <p className="font-display text-sm font-extrabold text-[#1A1A1A]">
-              Diagnóstico de Elegibilidade · Bagzinho iFood
+            <p className="font-display text-xs font-extrabold text-[#1A1A1A] sm:text-sm">
+              Diagnóstico · Bagzinho iFood
             </p>
-            <p className="text-[11px] text-[#717171]">
+            <p className="hidden text-[11px] text-[#717171] sm:block">
               Etapa inicial via convite WhatsApp antes da ativação da conta no Portal do Parceiro
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           {restaurante && (
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setSearchOpen((v) => !v)}
-                className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#DCDCDC] bg-[#FAFAFA] px-3 py-1.5 text-xs font-bold text-[#1A1A1A] hover:border-[#EA1D2C]"
+                className="flex max-w-[190px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#DCDCDC] bg-[#FAFAFA] px-2.5 py-1.5 text-[11px] font-bold text-[#1A1A1A] hover:border-[#EA1D2C] sm:max-w-none sm:gap-2 sm:px-3 sm:text-xs"
               >
-                <Store className="h-3.5 w-3.5 text-[#EA1D2C]" />
-                <span>{restaurante.nome_fantasia}</span>
-                <span className="text-[11px] font-medium text-[#717171]">
+                <Store className="h-3.5 w-3.5 shrink-0 text-[#EA1D2C]" />
+                <span className="truncate">{restaurante.nome_fantasia}</span>
+                <span className="hidden text-[11px] font-medium text-[#717171] sm:inline">
                   ({restaurante.codigo_parceiro})
                 </span>
               </button>
@@ -245,12 +251,43 @@ export const BagzinhoDiagnosticPage: React.FC = () => {
 
           <Link
             to="/parceiro/login"
-            className="text-xs font-bold text-[#717171] transition hover:text-[#EA1D2C]"
+            className="whitespace-nowrap text-[11px] font-bold text-[#717171] transition hover:text-[#EA1D2C] sm:text-xs"
           >
-            Já tenho conta ativa →
+            Já tenho conta →
           </Link>
         </div>
       </header>
+
+      {/* Barra Compacta Mobile (mantém 100% da tela livre para o chat) */}
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#EBEBEB] bg-[#FEF2F2]/70 px-4 py-2 lg:hidden">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <BagzinhoAvatar size="sm" showStatusDot />
+          <div className="min-w-0">
+            <p className="truncate text-xs font-extrabold text-[#1A1A1A]">
+              {diagnosisResult
+                ? elegMeta.titulo
+                : `${completedCount}/5 confirmações concluídas`}
+            </p>
+            <div className="mt-1 h-1.5 w-32 overflow-hidden rounded-full bg-[#F8C5CC]/60">
+              <div
+                className="h-full rounded-full bg-[#EA1D2C] transition-all duration-300"
+                style={{
+                  width: `${diagnosisResult ? 100 : (completedCount / 5) * 100}%`,
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setMobilePanelOpen(true)}
+          className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-[#F8C5CC] bg-white px-3 py-1.5 text-xs font-bold text-[#EA1D2C] shadow-xs transition hover:bg-[#FEF2F2]"
+        >
+          <ListChecks className="h-3.5 w-3.5" />
+          <span>{diagnosisResult ? "Ver resultado" : "Ver progresso"}</span>
+        </button>
+      </div>
 
       {/* Área Principal Full-Viewport */}
       <div className="flex flex-1 min-h-0 flex-col overflow-hidden lg:flex-row">
@@ -268,6 +305,7 @@ export const BagzinhoDiagnosticPage: React.FC = () => {
               onStateChange={(res) => setChatProgress(res)}
               onCompleted={(res) => {
                 setDiagnosisResult(res);
+                setMobilePanelOpen(true);
                 notify("Diagnóstico concluído e plano inicial gerado!");
               }}
               onGoToAccount={() => activateAndEnterPortal()}
@@ -276,8 +314,35 @@ export const BagzinhoDiagnosticPage: React.FC = () => {
           )}
         </div>
 
-        {/* Direita: Progresso do Diagnóstico OU Ativação da Conta */}
-        <aside className="w-full shrink-0 overflow-y-auto border-t border-[#EBEBEB] bg-white p-5 lg:h-full lg:w-[420px] xl:w-[450px] lg:border-t-0 lg:border-l lg:p-6">
+        {/* Direita (Desktop fixa | Mobile modal/sheet sobreposto apenas sob demanda) */}
+        <aside
+          className={
+            mobilePanelOpen
+              ? "fixed inset-0 z-50 flex flex-col bg-white lg:static lg:z-auto lg:block lg:h-full lg:w-[420px] xl:w-[450px] lg:shrink-0 lg:overflow-y-auto lg:border-l lg:border-[#EBEBEB] lg:p-6"
+              : "hidden lg:block lg:h-full lg:w-[420px] xl:w-[450px] lg:shrink-0 lg:overflow-y-auto lg:border-l lg:border-[#EBEBEB] lg:bg-white lg:p-6"
+          }
+        >
+          {/* Cabeçalho Mobile do Painel Sobreposto */}
+          <div className="flex shrink-0 items-center justify-between border-b border-[#EBEBEB] bg-white px-4 py-3 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setMobilePanelOpen(false)}
+              className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-[#EA1D2C]"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>Voltar para o chat</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobilePanelOpen(false)}
+              aria-label="Fechar painel de progresso"
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#EBEBEB] text-[#3E3E3E]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="flex-1 overflow-y-auto p-5 lg:overflow-visible lg:p-0">
           {!diagnosisResult ? (
             <div className="space-y-5">
               <div className="flex items-center gap-3.5 rounded-2xl border border-[#F8C5CC] bg-[#FEF2F2]/60 p-4">
@@ -461,6 +526,7 @@ export const BagzinhoDiagnosticPage: React.FC = () => {
               )}
             </div>
           )}
+          </div>
         </aside>
       </div>
 
